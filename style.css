@@ -656,6 +656,78 @@ article {
   width: min(27svh, 26vw, 340px);
   flex-shrink: 0;
 }
+/* O tabuleiro ocupa exatamente o espaço reservado ao cristal do contato. */
+.cube-game {
+  position: relative;
+  width: max-content;
+  align-self: center;
+}
+#game {
+  border-radius: 4px;
+  touch-action: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  scroll-margin-block: var(--chrome);
+}
+#game.turning { cursor: grabbing; }
+#game:focus-visible { outline-offset: 8px; }
+.cube-tools {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 8px;
+  transition: opacity .24s;
+}
+.cube-tools.left { right: calc(100% + clamp(5px, 1.3vw, 24px)); }
+.cube-tools.right { left: calc(100% + clamp(5px, 1.3vw, 24px)); }
+.cube-tools button {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+  border-radius: 50%;
+  color: #efe4ff;
+  background: #18173375;
+  border: 1px solid #d5bcff38;
+}
+.cube-tools button:disabled { opacity: .34; cursor: default; }
+.cube-tools button:enabled:hover,
+.cube-tools button[aria-pressed="true"] {
+  background: #b089ff35;
+  border-color: #e3c6ffab;
+}
+.cube-game::before {
+  position: absolute;
+  content: "";
+  inset: 0 -8px;
+  pointer-events: none;
+}
+@media (hover:hover) and (pointer:fine) {
+  .cube-game::before { inset: 0 -74px; pointer-events: auto; }
+  #game { position: relative; }
+  .cube-game:not(:hover):not(:focus-within) .cube-tools { opacity: 0; }
+}
+.cube-result {
+  position: absolute;
+  top: 100%;
+  white-space: nowrap;
+  left: 50%;
+  transform: translate(-50%, 3px);
+  color: #efe4ff;
+  font-size: clamp(12px, 1.65svh, 16px);
+  pointer-events: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 #talk {
   display: block;
   font-size: min(6.4vw, 10svh, 116px);
@@ -1324,6 +1396,7 @@ body.still *::after {
   .sky,
   button,
   .stage,
+  .cube-game,
   .actions,
   .skip,
   .symbols,

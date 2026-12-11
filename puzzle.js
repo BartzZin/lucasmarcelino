@@ -41,6 +41,37 @@
   // Três mapas UV do cristal para as seis faces da geometria.
   const glass = new Image();
   const textures = [];
+  // Cada cor é um material do vidro. Os cortes internos são de cristal escuro.
+  const palette = [
+    ['#ce4702', '#ff8612', '#ffcf8a'], // laranja
+    ['#86072b', '#f2224d', '#ff9aaf'], // vermelho
+    ['#90a1c5', '#e4f2ff', '#ffffff'], // branco
+    ['#bcbc03', '#ffec20', '#fffdb5'], // amarelo
+    ['#11248f', '#3463ff', '#85e6ff'], // azul
+    ['#006745', '#00ce79', '#7bffbc'], // verde
+  ];
+  const materials = [];
+  function coloredGlass(texture, [shade, color, rim]) {
+    return sprite(192, (g, n) => {
+      const gradient = g.createLinearGradient(0, 0, n * 0.72, n);
+      gradient.addColorStop(0, rim);
+      gradient.addColorStop(0.14, color);
+      gradient.addColorStop(0.74, shade);
+      gradient.addColorStop(1, color);
+      g.fillStyle = gradient;
+      g.fillRect(0, 0, n, n);
+      g.globalCompositeOperation = 'soft-light';
+      g.globalAlpha = 0.72;
+      g.drawImage(texture, 0, 0);
+      g.globalCompositeOperation = 'screen';
+      g.globalAlpha = 0.38;
+      g.drawImage(texture, 0, 0);
+      g.globalCompositeOperation = 'source-over';
+      g.strokeStyle = rim;
+      g.lineWidth = 3;
+      g.strokeRect(5, 5, n - 10, n - 10);
+    });
+  }
   glass.onload = () => {
     const uv = [
       [628, 53, 488, 282, -491, 264],
@@ -58,6 +89,7 @@
       });
       textures.push(tex);
     }
+    for (const colors of palette) materials.push(textures.map((map) => coloredGlass(map, colors)));
     document.dispatchEvent(new Event('crystal-ready'));
   };
   glass.src = './arte/cristal.webp';
@@ -90,7 +122,9 @@
     z: (Math.floor(id / 3) % 3) - 1,
   }));
 
-  function drawBlock({ p, axes, size, id, brightness }) {
+  const game = window.createLayerCube(document.getElementById('game'), basis, project);
+
+  function drawBlock({ p, axes, size, id, brightness, tile, tint }) {
     if (size < 0.65) return;
     const [x, y] = p;
     const side = size / 2;
@@ -105,14 +139,36 @@
       const oy = y + side * normal[1] * direction;
       ctx.save();
       ctx.transform(side * u[0] * mirror, side * u[1] * mirror, side * v[0], side * v[1], ox, oy);
-      const map = textures[n === 1 ? 0 : n === 0 ? 2 : 1];
+      const plane = n === 1 ? 0 : n === 0 ? 2 : 1;
+      const face = 2 * n + Number(direction > 0);
+      const color = tile?.faces[face];
+      const map = tile ? materials[color]?.[plane] : textures[plane];
       if (map) {
         if ((id * 7 + n * 3) % 5 === 1) ctx.scale(-1, 1);
         if ((id + n) % 4 === 0) ctx.scale(1, -1);
+        if (tile && tint < 1) {
+          ctx.drawImage(textures[plane], -1, -1, 2, 2);
+          ctx.globalAlpha = tint;
+        }
         ctx.drawImage(map, -1, -1, 2, 2);
+        ctx.globalAlpha = 1;
       } else {
-        ctx.fillStyle = ['#5a459d', '#9571d2', '#453381'][n];
+        ctx.fillStyle = tile ? palette[color]?.[1] || '#201935' : ['#5a459d', '#9571d2', '#453381'][n];
         ctx.fillRect(-1, -1, 2, 2);
+      }
+      if (tile) {
+        if (color >= 0) {
+          const selected = tile.activeFace === face;
+          if (selected) {
+            ctx.fillStyle = '#ffffff50';
+            ctx.fillRect(-1, -1, 2, 2);
+          }
+          ctx.lineWidth = (selected ? 2.6 : 1.1) / side;
+          ctx.strokeStyle = selected ? '#ffffff' : palette[color][2];
+          ctx.strokeRect(-1, -1, 2, 2);
+        }
+        ctx.restore();
+        continue;
       }
       const facing = normal[2] * direction;
       const flash = Math.pow(abs(sin(facing * 4.7 + normal[0] * 0.4 + id * 0.41)), 12);
@@ -124,7 +180,7 @@
       ctx.strokeRect(-1, -1, 2, 2);
       ctx.restore();
     }
-    if (brightness > 0.24) light(x, y + side * 0.32, size * 1.22, brightness * 0.36);
+    if (!tile && brightness > 0.24) light(x, y + side * 0.32, size * 1.22, brightness * 0.36);
   }
 
   // Cada capítulo descreve uma formação tridimensional das mesmas 27 peças.
@@ -162,11 +218,6 @@
       rise = 2 + 0.14 * sin(t * 1.2);
       drift = 0;
       scale = 0.99;
-    }
-    if (scene === 5) {
-      rise = spacing = 1.028;
-      scale = 1.05;
-      drift = 0;
     }
     const spread = 1 + open * (scene === 1 || scene === 2 ? 0.12 : 0.23);
     let axes = basis(yaw + y * open * 0.24 + drift, pitch, roll);
@@ -251,7 +302,7 @@
     ctx.restore();
   }
 
-  const buttons = [...document.querySelectorAll('.stage')];
+  const buttons = [...document.querySelectorAll('button.stage')];
   function separate(value) {
     target = value;
     buttons.forEach((button) => {
@@ -320,6 +371,8 @@
     lift = lerp(lift, tilt + (still ? 0 : mouse.y * 0.095), ease);
     open = lerp(open, target, ease * 0.87 + (still ? 0.13 : 0));
     flash = still ? 0 : max(0, flash - dt * 1.35);
+    const playingCube = scene === 5;
+    if (!playingCube || !size || fly) game.disable();
     if (!size) {
       canvas.style.visibility = 'hidden';
       return;
@@ -332,7 +385,7 @@
       canvas.width = canvas.height = buffer = Math.ceil(width * ratio);
       canvas.style.width = canvas.style.height = width + 'px';
     }
-    const float = sin(t * 1.18) * size * 0.017 * (1 - fly);
+    const float = playingCube ? 0 : sin(t * 1.18) * size * 0.017 * (1 - fly);
     y += float;
     canvas.style.transform = 'translate3d(' + (x - width / 2) + 'px,' + (y - width / 2) + 'px,0)';
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -344,8 +397,8 @@
       ctx.rect(clip.left - x, clip.top - y, clip.right - clip.left, clip.bottom - clip.top);
       ctx.clip();
     }
-    const unit = (size / 4.8) * (1 - 0.105 * open),
-      orbitOpacity = (1 - fly) * (1 - open * 0.17);
+    const unit = (size / 4.8) * (playingCube ? 1 : 1 - 0.105 * open),
+      orbitOpacity = (1 - fly) * (playingCube ? 1 : 1 - open * 0.17);
     const aura = scene === 3 ? 0.1 : 0.34;
     light(0, 0, size * 0.76, aura * orbitOpacity);
     if (scene === 0 || scene === 2 || scene === 4) {
@@ -354,7 +407,7 @@
     }
     // Interpola as formações em coordenadas do modelo, antes da projeção final.
     blend = still || scene !== 3 ? 1 : min(1, blend + dt * 1.4);
-    model = nodes.map((node) => {
+    model = playingCube ? game.render(x, y, unit, still, fly) : nodes.map((node) => {
       const part = pose(node, scene, t);
       if (previous && blend < 1) {
         const old = previous[node.id];
@@ -374,10 +427,12 @@
       const brightness = clamp(1 - Math.hypot(p[0], p[1]) * 0.43) * (1 - fly);
       return {
         p: pos,
-        axes: fly ? basis(0.77 + mix * tau + fly * id * 0.18, 0.46 + fly * id * 0.12) : axes,
+        axes: fly && !playingCube ? basis(0.77 + mix * tau + fly * id * 0.18, 0.46 + fly * id * 0.12) : axes,
         size: size0,
         id,
         brightness,
+        tile: playingCube && fly < 0.34 ? model[id] : null,
+        tint: playingCube ? smooth(1 - fly / 0.34) : 0,
       };
     });
     if (scene === 0 && fly < 1) {
@@ -391,7 +446,7 @@
         });
       }
     }
-    blocks.sort((a, b) => a.p[2] - b.p[2]);
+    blocks.sort((a, b) => (a.tile?.order || 0) - (b.tile?.order || 0) || a.p[2] - b.p[2]);
     if (scene === 3 && group === 2 && !fly) {
       ctx.beginPath();
       for (const a of blocks)
@@ -408,6 +463,10 @@
     if (scene === 3 && group === 0 && item === 0) {
       const faster = blocks.find((b) => b.id === 10);
       light(faster.p[0], faster.p[1], size * 0.23, 0.82 * orbitOpacity);
+    }
+    if (playingCube) {
+      ctx.restore();
+      return;
     }
     if (scene !== 3) {
       const power = (0.84 + 0.09 * cos(t * 1.58)) * (1 - fly);
