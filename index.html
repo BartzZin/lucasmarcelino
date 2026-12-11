@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#190d23">
-  <title>Lucas Marcelino Lara · Desenvolvimento de sistemas</title>
+  <meta name="theme-color" content="#080918">
+  <title>Lucas Marcelino Lara · Desenvolvedor e analista de sistemas</title>
   <meta name="description" content="Currículo de Lucas Marcelino Lara, desenvolvedor e analista de sistemas na Consisa Sistemas. Conheça seus projetos em documentos fiscais, integrações, Delphi e aprendizado de máquina.">
   <link rel="canonical" href="https://bartzzin.github.io/lucasmarcelino/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -14,13 +14,13 @@
   <meta property="og:site_name" content="Lucas Marcelino Lara">
   <meta property="og:title" content="Lucas Marcelino Lara | Currículo e portfólio">
   <meta property="og:description" content="Desenvolvedor e analista de sistemas na Consisa Sistemas. Projetos em Delphi, integrações fiscais, automação e ciência de dados.">
-  <meta property="og:image" content="https://bartzzin.github.io/lucasmarcelino/arte/capa-linkedin.jpg">
+  <meta property="og:image" content="https://bartzzin.github.io/lucasmarcelino/arte/capa-cubo.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Abertura do currículo de Lucas Marcelino Lara com um quebra-cabeça em tons de roxo.">
+  <meta property="og:image:alt" content="Abertura do currículo de Lucas Marcelino Lara com um cubo de vidro violeta sobre as montanhas.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://bartzzin.github.io/lucasmarcelino/arte/capa-linkedin.jpg">
+  <meta name="twitter:image" content="https://bartzzin.github.io/lucasmarcelino/arte/capa-cubo.jpg">
   <meta name="twitter:title" content="Lucas Marcelino Lara | Currículo e portfólio">
   <meta name="twitter:description" content="Desenvolvedor e analista de sistemas na Consisa Sistemas. Projetos em Delphi, integrações fiscais, automação e ciência de dados.">
   <script type="application/ld+json">
@@ -80,392 +80,279 @@
       ]
     }
   </script>
-  <link rel="preload" href="./fontes/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=4.0">
-  <script src="./particles.js?v=4.2" defer></script>
-  <script src="./puzzle.js?v=4.2" defer></script>
-  <script src="./scroll.js?v=4.0" defer></script>
+  <link rel="preload" href="./fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./arte/vale.webp" as="image">
+  <link rel="preload" href="./arte/cristal.webp" as="image">
+  <link rel="stylesheet" href="./style.css?v=cristal">
+  <script src="./som.js" defer></script>
+  <script src="./particles.js?v=cristal" defer></script>
+  <script src="./puzzle.js?v=cristal" defer></script>
+  <script src="./scroll.js?v=cristal" defer></script>
 </head>
-<body id="inicio">
+<body>
   <a class="skip" href="#principal">Pular para o currículo</a>
-  <canvas id="particles" aria-hidden="true"></canvas>
-  <div id="cursor-glow" aria-hidden="true"></div>
-  <canvas id="puzzle" aria-hidden="true"></canvas>
-  <div id="cinema-vignette" aria-hidden="true"></div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4a1 1 0 0 1 1.5-.86L21 11.13a1 1 0 0 1 0 1.74L7.5 20.86A1 1 0 0 1 6 20Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 20h18"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.78-.25.78-.56v-2.17c-3.22.7-3.9-1.36-3.9-1.36-.53-1.33-1.29-1.68-1.29-1.68-1.06-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.57-.3-5.28-1.29-5.28-5.73 0-1.27.46-2.3 1.2-3.12-.12-.3-.51-1.48.11-3.08 0 0 .98-.31 3.2 1.2 1.85-.52 3.9-.52 5.78 0 2.22-1.51 3.19-1.2 3.19-1.2.63 1.6.23 2.78.11 3.08.75.82 1.2 1.85 1.2 3.12 0 4.46-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.17c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 8h4.4v14H2zM4.2 1a2.55 2.55 0 1 0 0 5.1 2.55 2.55 0 0 0 0-5.1zM9 8h4.2v1.92h.06a4.62 4.62 0 0 1 4.18-2.29c4.47 0 5.29 2.9 5.29 6.69V22h-4.39v-6.83c0-1.63-.03-3.72-2.27-3.72-2.28 0-2.7 1.77-2.7 3.6V22H9z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="13" rx="1.5"/><path d="M1.5 20h21"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><path d="M4 20v-4m5 4v-9m5 9V8m5 12V3"/></symbol>
+    <symbol id="i-study" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6ZM5 12v5q7 6 14 0v-5m3-2v7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5m-4-14-4 18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21.5 11.8A9.5 9.5 0 0 1 7.4 20L2 21.7l1.5-5.4A9.5 9.5 0 1 1 21.5 11.8Z"/><path fill="currentColor" stroke="none" d="M7 7.2q1.1-1.1 2.1-.45l1.2 2.9c.2.6-.5 1-.96 1.65.7 1.47 1.9 2.63 3.45 3.24l1.17-1.35c.24-.3.49-.34.95-.12l2.53 1.26q.5.48-.22 1.85c-1.12 1.86-4.06 1.26-6.55-.43C8 14 5.12 9.5 7 7.2Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="7"/><path d="M12 6v3"/></symbol>
+  </svg>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="crystal" aria-hidden="true"></canvas>
 
-  <header class="bar">
-    <nav aria-label="Navegação principal">
-      <a href="#trajetoria">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6"/></svg>
-        <span class="water-text">Trajetória</span>
-      </a>
-      <a href="#tecnologias">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg>
-        <span class="water-text">Tecnologias</span>
-      </a>
-      <a href="#projetos">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
-        <span class="water-text">Projetos</span>
-      </a>
-      <a href="#arquivo">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-        <span class="water-text">Arquivo</span>
-      </a>
-      <a href="#contato">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5h-1L5 21l1.6-4.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 11.5h7"/></svg>
-        <span class="water-text">Contato</span>
-      </a>
-      <button type="button" class="nav-cinema" data-cinema-trigger aria-label="Iniciar modo apresentação" title="Iniciar modo apresentação">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7.5 5.5v13l11-6.5z"/></svg>
-        <span class="nav-cinema-label">Apresentação</span>
-      </button>
+  <header>
+    <a class="home" href="#inicio" aria-label="Início"><img width="40" height="44" src="./favicon.svg" alt=""></a>
+    <nav id="nav" aria-label="Seções">
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#tecnologias">Tecnologias</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#arquivo">Arquivo</a>
+      <a href="#contato">Contato</a>
     </nav>
+    <a class="download" href="./lucas-marcelino-lara.pdf" title="Baixar currículo em PDF" download><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg> Baixar CV</a>
+    <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="icon"><use href="#i-menu"/></svg><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button>
   </header>
-
   <main id="principal">
-    <section class="intro" aria-labelledby="nome">
-      <div class="eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        <span>Francisco Beltrão, PR</span>
+    <section id="inicio" aria-labelledby="nome">
+      <div class="copy">
+        <p class="location"><svg aria-hidden="true" class="icon"><use href="#i-pin"/></svg> Francisco Beltrão, PR</p>
+        <h1 id="nome"><span class="shine">Lucas <br>Marcelino</span> <span class="surname">Lara.</span></h1>
+        <p class="role">Desenvolvedor e analista de sistemas<br>na <strong>Consisa Sistemas.</strong></p>
+        <div class="actions">
+          <a class="primary" href="#trajetoria" data-play><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg> Explorar trajetória</a>
+          <a class="circle" href="https://github.com/BartzZin" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg></a>
+          <a class="circle" href="https://www.linkedin.com/in/lucas-marcelino-000327238/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" class="icon"><use href="#i-linkedin"/></svg></a>
+        </div>
       </div>
-      <h1 id="nome"><span class="water-text">Lucas</span> <span>Marcelino</span> <em>Lara.</em></h1>
-      <p class="intro-lead">Desenvolvedor e analista de sistemas na Consisa Sistemas.</p>
-      <div class="actions">
-        <a class="explore" href="#trajetoria" data-cinema-trigger>
-          <span>Explorar trajetória</span>
-          <span class="explore-icon" aria-hidden="true">
-            <svg focusable="false" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
-          </span>
-        </a>
-        <button type="button" class="action-secondary" data-print-trigger hidden>
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="6" rx="1"/></svg>
-          <span>Baixar / Imprimir PDF</span>
-        </button>
+      <button class="stage" type="button" title="Arraste para girar ou clique para separar as peças" aria-label="Separar as peças. Arraste ou use as setas para girar o cubo." aria-pressed="false"></button>
+    </section>
+
+    <section id="trajetoria" aria-labelledby="carreira">
+      <button class="stage" type="button" title="Arraste para girar ou clique para separar as peças" aria-label="Separar as peças. Arraste ou use as setas para girar o cubo." aria-pressed="false"></button>
+      <div class="copy">
+        <h2 id="carreira"><small>01 /</small> <span class="shine">Trajetória</span></h2>
+        <ol class="timeline">
+          <li>
+            <span>Experiência</span>
+            <h3>Consisa Sistemas</h3>
+            <p>Desenvolvo sistemas em Delphi e trabalho com documentos fiscais, integrações e automação.</p>
+          </li>
+          <li>
+            <span>Pós-graduação concluída</span>
+            <h3>Ciência de Dados · <abbr title="Universidade Tecnológica Federal do Paraná">UTFPR</abbr></h3>
+            <p>Implementei redes neurais em Python e avaliei o desempenho dos modelos.</p>
+          </li>
+          <li>
+            <span>Graduação</span>
+            <h3>Tecnólogo em Sistemas</h3>
+            <p>Universidade Paranaense · UNIPAR</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <div class="mobile-flight" aria-hidden="true"></div>
+    <section id="tecnologias" aria-labelledby="tech">
+      <div class="copy">
+        <h2 id="tech"><small>02 /</small> <span class="shine">Tecnologias</span></h2>
+        <details name="tech" open>
+          <summary><svg aria-hidden="true" class="icon"><use href="#i-laptop"/></svg> Desktop e web</summary>
+          <p>No AutoSom, um aplicativo Delphi envia o áudio à API em Python e salva o resultado no SQLite.</p>
+          <div class="tags">Delphi · PHP · Laravel · Python · FastAPI · SQLite</div>
+        </details>
+        <details name="tech">
+          <summary><svg aria-hidden="true" class="icon"><use href="#i-data"/></svg> Análise de dados</summary>
+          <p>Preparo dados com Pandas e NumPy, visualizo padrões com Matplotlib e comparo classificadores com validação cruzada.</p>
+          <div class="tags">Pandas · NumPy · Matplotlib · scikit-learn</div>
+        </details>
+        <details name="tech">
+          <summary><svg aria-hidden="true" class="icon"><use href="#i-study"/></svg> Estudos na Alura</summary>
+          <p>Estudei interfaces desktop com Windows Forms, acesso a dados com Entity Framework Core e contêineres com Docker.</p>
+          <div class="tags">C# · Windows Forms · Entity Framework Core · Docker</div>
+        </details>
+        <details name="tech">
+          <summary><svg aria-hidden="true" class="icon"><use href="#i-code"/></svg> Experimentos em Python</summary>
+          <p>Desenvolvi um CRUD com Flask e PostgreSQL e um protótipo para gerar imagens localmente com Stable Diffusion XL.</p>
+          <div class="tags">Flask · PostgreSQL · Stable Diffusion XL</div>
+        </details>
+      </div>
+      <button class="stage" type="button" title="Arraste para girar ou clique para separar as peças" aria-label="Separar as peças. Arraste ou use as setas para girar o cubo." aria-pressed="false"></button>
+    </section>
 
-    <div class="story">
-      <section id="trajetoria" data-chapter-label="01 · Trajetória">
-        <div class="chapter-inner">
-          <h2><i aria-hidden="true">01</i> <span class="water-text">Trajetória</span></h2>
-          <article class="piece">
-            <small>Experiência</small>
-            <h3><span class="water-text">Consisa Sistemas</span></h3>
-            <p>Atuo com desenvolvimento e análise de sistemas em Francisco Beltrão, Paraná.</p>
-            <ul class="piece-tags" aria-label="Destaques">
-              <li>Desenvolvimento</li>
-              <li>Análise de sistemas</li>
-              <li>Francisco Beltrão, PR</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Formação</small>
-            <h3><span class="water-text">UNIPAR</span></h3>
-            <p>Sou tecnólogo em Sistemas pela Universidade Paranaense.</p>
-            <ul class="piece-tags" aria-label="Destaques">
-              <li>Tecnólogo em Sistemas</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Pós-graduação concluída</small>
-            <h3><span class="water-text">Ciência de Dados · UTFPR</span></h3>
-            <p>Formação como cientista de dados pela Universidade Tecnológica Federal do Paraná. Nos projetos acadêmicos, implementei redes neurais e avaliei o desempenho dos modelos com Python.</p>
-            <ul class="piece-tags" aria-label="Tecnologias e áreas">
-              <li>Ciência de Dados</li>
-              <li>Redes neurais</li>
-              <li>Python</li>
-            </ul>
-          </article>
+    <section id="projetos" aria-labelledby="work">
+      <button class="stage" type="button" title="Arraste para girar ou clique para separar as peças" aria-label="Separar as peças. Arraste ou use as setas para girar o cubo." aria-pressed="false"></button>
+      <div class="copy">
+        <h2 id="work"><small>03 /</small> <span class="shine">Projetos</span></h2>
+        <div id="tabs" role="tablist" aria-label="Grupos de projetos">
+          <button id="tab-0" role="tab" aria-controls="group-0" aria-selected="true">Consisa</button>
+          <button id="tab-1" role="tab" aria-controls="group-1" aria-selected="false">AutoSom</button>
+          <button id="tab-2" role="tab" aria-controls="group-2" aria-selected="false">Redes neurais</button>
         </div>
-      </section>
-
-      <section id="tecnologias" data-chapter-label="02 · Tecnologias">
-        <div class="chapter-inner">
-          <h2><i aria-hidden="true">02</i> <span class="water-text">Tecnologias</span></h2>
-          <article class="piece">
-            <small>Aplicações</small>
-            <h3><span class="water-text">Do desktop à web</span></h3>
-            <p>Meus projetos passam por formulários em Delphi, aplicações em PHP e Laravel e serviços em Python. No AutoSom, essas camadas trabalham juntas: o desktop envia o áudio, a API faz a análise e o SQLite guarda o histórico.</p>
-            <ul class="piece-tags" aria-label="Tecnologias">
-              <li>Delphi</li>
-              <li>PHP</li>
-              <li>Laravel</li>
-              <li>Python</li>
-              <li>SQLite</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Dados</small>
-            <h3><span class="water-text">Do dado bruto ao experimento</span></h3>
-            <p>Uso Pandas e NumPy para preparar dados e Matplotlib para visualizar padrões. Nos estudos de classificação, trabalho com scikit-learn para comparar modelos, parâmetros e estratégias de validação.</p>
-            <ul class="piece-tags" aria-label="Tecnologias">
-              <li>Pandas</li>
-              <li>NumPy</li>
-              <li>Matplotlib</li>
-              <li>scikit-learn</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Formação complementar</small>
-            <h3><span class="water-text">Estudos na Alura</span></h3>
-            <p>Windows Forms com C#, Entity Framework Core e Docker fazem parte do meu percurso de estudos.</p>
-            <ul class="piece-tags" aria-label="Tecnologias">
-              <li>C#</li>
-              <li>Windows Forms</li>
-              <li>Entity Framework Core</li>
-              <li>Docker</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Experimentos pessoais</small>
-            <h3><span class="water-text">Flask e geração de imagens</span></h3>
-            <p>Também compartilhei um CRUD em Flask com PostgreSQL e um protótipo de geração local de imagens com Stable Diffusion XL. São duas maneiras de explorar Python além dos experimentos de classificação.</p>
-            <ul class="piece-tags" aria-label="Tecnologias">
-              <li>Flask</li>
-              <li>PostgreSQL</li>
-              <li>Stable Diffusion XL</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="projetos" data-chapter-label="03 · Projetos">
-        <div class="chapter-inner">
-          <h2><i aria-hidden="true">03</i> <span class="water-text">Projetos</span></h2>
-          <article class="piece">
-            <small>Consisa Sistemas · Ferramentas de desenvolvimento</small>
-            <h3><span class="water-text">IDE para Delphi</span></h3>
-            <p>Criei uma IDE própria para compilar e depurar aplicações Delphi.</p>
-            <ul class="piece-tags" aria-label="Escopo">
-              <li>Delphi</li>
-              <li>Compilação</li>
-              <li>Depuração</li>
-            </ul>
-          </article>
-          <article class="piece piece-highlight">
-            <div class="piece-head">
-              <small>Consisa Sistemas · Desempenho</small>
-              <span class="metric-badge" aria-label="Redução de 20 minutos para menos de 2 minutos">20 min <span aria-hidden="true">→</span> &lt; 2 min</span>
-            </div>
-            <h3><span class="water-text">Otimização de compilação</span></h3>
-            <p>Reduzi o tempo de compilação de um sistema de cerca de 20 minutos para menos de 2 minutos.</p>
-            <ul class="piece-tags" aria-label="Escopo">
-              <li>Desempenho</li>
-              <li>Compilação</li>
-            </ul>
-          </article>
-          <article class="piece piece-compact">
-            <small>Consisa Sistemas · Automação</small>
-            <h3><span class="water-text">Automação de aplicação desktop de 32 bits</span></h3>
-            <ul class="piece-tags" aria-label="Escopo">
-              <li>Consisa Sistemas</li>
-              <li>Automação</li>
-              <li>Desktop 32 bits</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Consisa Sistemas · Comércio exterior</small>
-            <h3><span class="water-text">DUIMP</span></h3>
-            <p>Atuei no fluxo da Declaração Única de Importação.</p>
-            <ul class="piece-tags" aria-label="Escopo">
-              <li>Comércio exterior</li>
-              <li>DUIMP</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Consisa Sistemas · Documentos fiscais</small>
-            <h3><span class="water-text">Novo layout da NF-e</span></h3>
-            <p>Trabalhei na adaptação da Nota Fiscal Eletrônica ao novo layout.</p>
-            <ul class="piece-tags" aria-label="Escopo">
-              <li>NF-e</li>
-              <li>Documentos fiscais</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Consisa Sistemas · Documentos fiscais</small>
-            <h3><span class="water-text">MDF-e em contingência</span></h3>
-            <p>Atuei no fluxo de emissão em contingência do Manifesto Eletrônico de Documentos Fiscais.</p>
-            <ul class="piece-tags" aria-label="Escopo">
-              <li>MDF-e</li>
-              <li>Contingência</li>
-              <li>Documentos fiscais</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Consisa Sistemas · Documentos fiscais</small>
-            <h3><span class="water-text">Envio de eventos da NF-e</span></h3>
-            <p>Trabalhei no fluxo de transmissão de eventos da Nota Fiscal Eletrônica.</p>
-            <ul class="piece-tags" aria-label="Escopo">
-              <li>NF-e</li>
-              <li>Eventos fiscais</li>
-            </ul>
-          </article>
-          <article class="piece piece-compact">
-            <small>Consisa Sistemas · Integração financeira</small>
-            <h3><span class="water-text">Integração de boletos</span></h3>
-            <ul class="piece-tags" aria-label="Escopo">
-              <li>Consisa Sistemas</li>
-              <li>Integração financeira</li>
-              <li>Boletos</li>
-            </ul>
-          </article>
-          <article class="piece piece-compact">
-            <small>Consisa Sistemas · Integração de equipamentos</small>
-            <h3><span class="water-text">Integração com balança Bizerba</span></h3>
-            <ul class="piece-tags" aria-label="Escopo">
-              <li>Consisa Sistemas</li>
-              <li>Equipamentos</li>
-              <li>Bizerba</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Delphi 12 · FastAPI · SQLite</small>
-            <h3><a href="https://github.com/BartzZin/ProjetoIntegrador" target="_blank" rel="noopener noreferrer"><span class="water-text">AutoSom Diagnóstico</span> <span aria-hidden="true">↗</span></a></h3>
-            <p>Construí uma aplicação desktop que envia gravações de motores a uma API em Python. O modelo distingue sons normais de anomalias acústicas, e o aplicativo salva o resultado no histórico local.</p>
-            <ul class="piece-tags" aria-label="Tecnologias">
-              <li>Delphi 12</li>
-              <li>FastAPI</li>
-              <li>Python</li>
-              <li>SQLite</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Python · scikit-learn</small>
-            <h3><a href="https://github.com/BartzZin/AnaliseDEEPLearning" target="_blank" rel="noopener noreferrer"><span class="water-text">Rede neural multicamadas</span> <span aria-hidden="true">↗</span></a></h3>
-            <p>Comparei o efeito da normalização, da taxa de aprendizado e da quantidade de neurônios em um classificador. Avaliei os resultados com validação cruzada e exportei as métricas em CSV.</p>
-            <ul class="piece-tags" aria-label="Tecnologias">
-              <li>Python</li>
-              <li>scikit-learn</li>
-              <li>Validação cruzada</li>
-            </ul>
-          </article>
-          <article class="piece">
-            <small>Python · Classificação binária</small>
-            <h3><a href="https://github.com/BartzZin/ProjetoDeepLearning" target="_blank" rel="noopener noreferrer"><span class="water-text">Treinamento de um Perceptron</span> <span aria-hidden="true">↗</span></a></h3>
-            <p>Implementei um treinamento por épocas para acompanhar como o classificador aprende, com uma interface gráfica para explorar o experimento.</p>
-            <ul class="piece-tags" aria-label="Tecnologias">
-              <li>Python</li>
-              <li>Classificação binária</li>
-              <li>Interface gráfica</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="arquivo" data-chapter-label="04 · Arquivo">
-        <div class="chapter-inner">
-          <h2><i aria-hidden="true">04</i> <span class="water-text">Arquivo</span></h2>
-          <p class="section-note">Uma linha do tempo dos meus repositórios públicos.</p>
-          <ol class="archive">
-            <li class="piece">
-              <time datetime="2023-06">Jun 2023</time>
-              <div>
-                <h3><a href="https://github.com/BartzZin/SismarDelphi" target="_blank" rel="noopener noreferrer"><span class="water-text">Sismar Delphi</span> <span aria-hidden="true">↗</span></a></h3>
-                <p>Aplicação em Pascal com formulários e acesso a banco de dados.</p>
-              </div>
-            </li>
-            <li class="piece piece-compact">
-              <time datetime="2023-12">Dez 2023</time>
-              <div>
-                <h3><a href="https://github.com/BartzZin/DesafioConsisaJunior" target="_blank" rel="noopener noreferrer"><span class="water-text">Desafio de programação em Delphi</span> <span aria-hidden="true">↗</span></a></h3>
-              </div>
-            </li>
-            <li class="piece">
-              <time datetime="2024-03">Mar 2024</time>
-              <div>
-                <h3><a href="https://github.com/BartzZin/DensenvolvimentoAPO" target="_blank" rel="noopener noreferrer"><span class="water-text">Desenvolvimento APO</span> <span aria-hidden="true">↗</span></a></h3>
-                <p>Projeto acadêmico de desenvolvimento web com PHP e Laravel.</p>
-              </div>
-            </li>
-            <li class="piece">
-              <time datetime="2025-12">Dez 2025</time>
-              <div>
-                <h3><a href="https://github.com/BartzZin/KDDCriptoAtivos" target="_blank" rel="noopener noreferrer"><span class="water-text">KDD em criptoativos</span> <span aria-hidden="true">↗</span></a></h3>
-                <p>Tratei lacunas e duplicatas nas séries de preços para comparar a volatilidade do Bitcoin e de altcoins.</p>
-              </div>
-            </li>
-            <li class="piece">
-              <time datetime="2026-05">Mai 2026</time>
-              <div>
-                <h3><a href="https://github.com/BartzZin/AutoEncoder" target="_blank" rel="noopener noreferrer"><span class="water-text">Autoencoder</span> <span aria-hidden="true">↗</span></a></h3>
-                <p>Explorei como remover ruído de imagens de dígitos manuscritos do MNIST e medir o efeito do pré-treinamento na classificação.</p>
-              </div>
-            </li>
-            <li class="piece">
-              <time datetime="2026-10">Out 2026</time>
-              <div>
-                <h3><a href="https://github.com/BartzZin/mlops-pipeline" target="_blank" rel="noopener noreferrer"><span class="water-text">Pipeline de MLOps</span> <span aria-hidden="true">↗</span></a></h3>
-                <p>Separei preparação, treino, avaliação e predição em etapas para agrupar coordenadas geográficas com K-Means. O pipeline inclui testes e registra os resultados em JSON.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section id="contato" data-chapter-label="Contato" aria-labelledby="contato-titulo">
-        <div class="chapter-inner contact-panel">
-          <h2 id="contato-titulo"><span class="water-text">Vamos conversar?</span></h2>
-          <a class="whatsapp" href="https://wa.me/5546984159384" target="_blank" rel="noopener noreferrer">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21.5 11.7a9.5 8.6 0 0 1-9.5 8.6 10.5 10.5 0 0 1-3.4-.6L3 21.8l1.5-4.5a8.1 8.1 0 0 1-2-5.6A9.5 8.6 0 0 1 12 3.1a9.5 8.6 0 0 1 9.5 8.6Z"/>
-              <path d="M8 11.7h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.3"/>
-            </svg>
-            Abrir WhatsApp
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 19 19 5M8 5h11v11"/>
-            </svg>
-          </a>
-          <div class="phone-row">
-            <p class="phone">+55 (46) 98415-9384</p>
-            <button type="button" class="copy-phone" data-copy-phone data-copy-value="+5546984159384" aria-label="Copiar número de telefone +55 46 98415-9384">
-              <svg class="icon-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <svg class="icon-check" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-              <span class="copy-label-default">Copiar</span>
-              <span class="copy-label-done">Copiado</span>
-            </button>
+        <div class="projects" aria-live="polite">
+          <div id="group-0" role="tabpanel" aria-labelledby="tab-0">
+            <article>
+              <div class="metric" aria-hidden="true">≈20 min <svg aria-hidden="true" class="icon"><use href="#i-next"/></svg> <b>&lt;2 min</b></div>
+              <h3>Otimização de compilação</h3>
+              <p>Reduzi o tempo de compilação de um sistema de cerca de 20 minutos para menos de 2.</p>
+            </article>
+            <article>
+              <span>Ferramentas de desenvolvimento</span>
+              <h3>IDE para Delphi</h3>
+              <p>Criei uma IDE para compilar e depurar aplicações Delphi.</p>
+            </article>
+            <article>
+              <span>Automação</span>
+              <h3>Automação de aplicação desktop</h3>
+              <p>Automatizei rotinas de uma aplicação desktop de 32 bits.</p>
+            </article>
+            <article>
+              <span>Comércio exterior</span>
+              <h3>DUIMP</h3>
+              <p>Trabalhei no fluxo da Declaração Única de Importação, que reúne as informações de uma operação de comércio exterior.</p>
+            </article>
+            <article>
+              <span>Documentos fiscais</span>
+              <h3>Novo layout da NF-e</h3>
+              <p>Adaptei o sistema ao novo layout da Nota Fiscal Eletrônica.</p>
+            </article>
+            <article>
+              <span>Documentos fiscais</span>
+              <h3>MDF-e em contingência</h3>
+              <p>Trabalhei na emissão do Manifesto Eletrônico de Documentos Fiscais em situações de contingência.</p>
+            </article>
+            <article>
+              <span>Documentos fiscais</span>
+              <h3>Envio de eventos da NF-e</h3>
+              <p>Atuei na transmissão dos eventos vinculados à Nota Fiscal Eletrônica.</p>
+            </article>
+            <article>
+              <span>Integração financeira</span>
+              <h3>Integração de boletos</h3>
+              <p>Trabalhei na integração de boletos ao sistema da Consisa.</p>
+            </article>
+            <article>
+              <span>Integração de equipamentos</span>
+              <h3>Balança Bizerba</h3>
+              <p>Integrei o sistema à balança Bizerba.</p>
+            </article>
           </div>
-          <div class="links">
-            <a href="https://www.linkedin.com/in/lucas-marcelino-000327238/" target="_blank" rel="noopener noreferrer"><span class="water-text">LinkedIn</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/BartzZin" target="_blank" rel="noopener noreferrer"><span class="water-text">GitHub</span> <span aria-hidden="true">↗</span></a>
+          <div id="group-1" role="tabpanel" aria-labelledby="tab-1">
+            <article>
+              <span>Delphi 12 · FastAPI · Python · SQLite</span>
+              <h3>AutoSom Diagnóstico</h3>
+              <p>Neste projeto acadêmico, construí um aplicativo que envia gravações de motores a uma API em Python. Um modelo detecta anomalias no som e o aplicativo salva o diagnóstico no histórico local.</p>
+              <a href="https://github.com/BartzZin/ProjetoIntegrador" target="_blank" rel="noopener noreferrer">Ver no GitHub <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg></a>
+            </article>
+          </div>
+          <div id="group-2" role="tabpanel" aria-labelledby="tab-2">
+            <article>
+              <span>Python · scikit-learn</span>
+              <h3>Rede neural multicamadas</h3>
+              <p>Comparei o efeito da normalização, da taxa de aprendizado e do número de neurônios em um classificador. Usei validação cruzada em cinco partes e exportei as métricas em CSV.</p>
+              <a href="https://github.com/BartzZin/AnaliseDEEPLearning" target="_blank" rel="noopener noreferrer">Ver no GitHub <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg></a>
+            </article>
+            <article>
+              <span>Python · Classificação binária</span>
+              <h3>Treinamento de um Perceptron</h3>
+              <p>Implementei o treinamento de um classificador binário com uma interface gráfica para acompanhar erros e acurácia a cada época.</p>
+              <a href="https://github.com/BartzZin/ProjetoDeepLearning" target="_blank" rel="noopener noreferrer">Ver no GitHub <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg></a>
+            </article>
           </div>
         </div>
-      </section>
-    </div>
+        <div class="pager">
+          <button class="circle" id="prev" aria-label="Projeto anterior"><svg aria-hidden="true" class="icon"><use href="#i-back"/></svg></button>
+          <span id="page"></span>
+          <button class="circle" id="next" aria-label="Próximo projeto"><svg aria-hidden="true" class="icon"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquivo" aria-labelledby="archive">
+      <div class="copy">
+        <h2 id="archive"><small>04 /</small> <span class="shine">Arquivo</span></h2>
+        <ol class="repos">
+          <li>
+            <a href="https://github.com/BartzZin/mlops-pipeline" target="_blank" rel="noopener noreferrer" title="Agrupamento de coordenadas com K-Means, testes e resultados em JSON.">
+              <time datetime="2026-10">Out 2026</time> <span>Pipeline de MLOps</span> <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/BartzZin/AutoEncoder" target="_blank" rel="noopener noreferrer" title="Remoção de ruído em imagens de dígitos do MNIST e avaliação do pré-treinamento.">
+              <time datetime="2026-05">Mai 2026</time> <span>Autoencoder</span> <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/BartzZin/KDDCriptoAtivos" target="_blank" rel="noopener noreferrer" title="Tratamento de lacunas e duplicatas para comparar a volatilidade do Bitcoin e de altcoins.">
+              <time datetime="2025-12">Dez 2025</time> <span>KDD em criptoativos</span> <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/BartzZin/DensenvolvimentoAPO" target="_blank" rel="noopener noreferrer" title="Projeto acadêmico de desenvolvimento web com PHP e Laravel.">
+              <time datetime="2024-03">Mar 2024</time> <span>Desenvolvimento APO</span> <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/BartzZin/DesafioConsisaJunior" target="_blank" rel="noopener noreferrer" title="Desafio de programação em Delphi.">
+              <time datetime="2023-12">Dez 2023</time> <span>Desafio de programação em Delphi</span> <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/BartzZin/SismarDelphi" target="_blank" rel="noopener noreferrer" title="Aplicação em Pascal com formulários e acesso a banco de dados.">
+              <time datetime="2023-06">Jun 2023</time> <span>Sismar Delphi</span> <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg>
+            </a>
+          </li>
+        </ol>
+      </div>
+      <button class="stage" type="button" title="Arraste para girar ou clique para separar as peças" aria-label="Separar as peças. Arraste ou use as setas para girar o cubo." aria-pressed="false"></button>
+    </section>
+
+    <section id="contato" aria-labelledby="talk">
+      <button class="stage" type="button" title="Arraste para girar ou clique para separar as peças" aria-label="Separar as peças. Arraste ou use as setas para girar o cubo." aria-pressed="false"></button>
+      <div class="copy">
+        <h2 id="talk" class="shine">Vamos conversar?</h2>
+        <a class="primary" href="https://wa.me/5546984159384" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-phone"/></svg> Abrir WhatsApp <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg></a>
+        <div class="phone"><a href="tel:+5546984159384">+55 (46) 98415-9384</a>
+          <button id="copy-phone" aria-label="Copiar telefone" title="Copiar telefone"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg></button>
+          <span role="status" id="copy-status"></span>
+        </div>
+        <div class="networks">
+          <a href="https://www.linkedin.com/in/lucas-marcelino-000327238/" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg></a>
+          <a href="https://github.com/BartzZin" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" class="icon"><use href="#i-link"/></svg></a>
+        </div>
+      </div>
+    </section>
   </main>
-
   <footer>
-    <span class="footer-name">Lucas Marcelino Lara</span>
-    <div class="footer-actions">
-      <button type="button" id="print" data-print-trigger hidden>Imprimir currículo</button>
-      <button type="button" class="footer-cinema" data-cinema-trigger>
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7.5 5.5v13l11-6.5z"/></svg>
-        <span>Rever apresentação</span>
-      </button>
-      <a href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
-    </div>
+    <button id="sound" aria-label="Som desligado" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Som desligado</span></button>
+    <button id="motion" hidden><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg> Ativar animações</button>
+    <a id="explore" href="#trajetoria"><svg aria-hidden="true" class="icon"><use href="#i-mouse"/></svg> Role para explorar</a>
+    <div id="again" hidden><button data-play><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg> Rever apresentação</button><a href="#inicio">Voltar ao início <svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></a></div>
+    <aside id="player" aria-label="Apresentação" hidden>
+      <button id="previous-chapter" aria-label="Capítulo anterior"><svg aria-hidden="true" class="icon"><use href="#i-back"/></svg></button>
+      <button id="toggle" aria-label="Pausar apresentação"><svg aria-hidden="true" class="icon"><use href="#i-pause"/></svg><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></button>
+      <button id="next-chapter" aria-label="Próximo capítulo"><svg aria-hidden="true" class="icon"><use href="#i-next"/></svg></button>
+      <button id="speed" title="Velocidade da apresentação">1×</button>
+      <button id="exit" aria-label="Sair da apresentação" title="Sair (Esc)"><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button>
+      <span class="track" aria-hidden="true"></span>
+    </aside>
+    <div class="progress" aria-hidden="true"><span id="number">01</span><span class="track"></span>06</div>
   </footer>
-
-  <aside id="cinema-hud" class="cinema-hud" role="region" aria-label="Controle do modo apresentação" hidden>
-    <div class="cinema-hud-meta">
-      <span class="cinema-dot" aria-hidden="true"></span>
-      <span class="cinema-chapter" data-cinema-chapter aria-live="polite">01 · Trajetória</span>
-    </div>
-    <div class="cinema-track" aria-hidden="true">
-      <div class="cinema-fill" data-cinema-fill></div>
-    </div>
-    <div class="cinema-controls">
-      <button type="button" class="cinema-btn cinema-toggle" data-cinema-toggle aria-pressed="false" aria-label="Pausar apresentação">
-        <svg class="icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-        <svg class="icon-play" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7.5 5.5v13l11-6.5z"/></svg>
-        <span data-cinema-toggle-label>Pausar</span>
-      </button>
-      <button type="button" class="cinema-btn cinema-speed" data-cinema-speed aria-label="Alterar velocidade da apresentação">1×</button>
-      <button type="button" class="cinema-btn cinema-exit" data-cinema-exit aria-label="Sair do modo apresentação" title="Sair (Esc)">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-  </aside>
 </body>
 </html>
