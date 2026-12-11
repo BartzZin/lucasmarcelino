@@ -29,7 +29,7 @@
     frame,
     geometry,
     guideY,
-    still = reduce.matches;
+    still = reduce.matches && new URLSearchParams(location.search).get('movimento') !== 'completo';
 
   function measure() {
     width = document.documentElement.clientWidth;
