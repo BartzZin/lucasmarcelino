@@ -647,73 +647,181 @@ article {
   flex-direction: column;
   justify-content: center;
   text-align: center;
-  gap: 3.6svh;
-  padding-block: calc(var(--chrome) + 1svh) calc(var(--chrome) + 10svh);
+  gap: clamp(10px, 2svh, 26px);
+  padding-block: calc(var(--chrome) + 1svh) calc(var(--chrome) + 4svh);
 }
 #contato .stage {
   width: min(27svh, 26vw, 340px);
   flex-shrink: 0;
 }
-/* O tabuleiro ocupa exatamente o espaço reservado ao cristal do contato. */
+/* A área de toque acompanha o cubo. O seletor fica fora dela, inclusive no celular. */
 .cube-game {
   position: relative;
-  width: max-content;
-  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+  font-size: 14px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cube-pad {
+  position: relative;
+  display: grid;
+  place-items: center;
 }
 #game {
-  border-radius: 4px;
+  position: relative;
   touch-action: none;
-  cursor: grab;
-  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  border-radius: 12px;
   scroll-margin-block: var(--chrome);
 }
+#game::before {
+  content: '';
+  position: absolute;
+  inset: -5%;
+}
+#game.orbit { cursor: grab; }
 #game.turning { cursor: grabbing; }
-#game:focus-visible { outline-offset: 8px; }
+#game:focus-visible { outline-offset: 5px; }
 .cube-tools {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   display: grid;
-  gap: 8px;
-  transition: opacity .24s;
+  gap: 10px;
 }
-.cube-tools.left { right: calc(100% + clamp(5px, 1.3vw, 24px)); }
-.cube-tools.right { left: calc(100% + clamp(5px, 1.3vw, 24px)); }
-.cube-tools button {
+.cube-tools.left { right: calc(100% + clamp(10px, 2vw, 34px)); }
+.cube-tools.right { left: calc(100% + clamp(10px, 2vw, 34px)); }
+.cube-tools button, .cube-window button, .cube-dock > button {
   width: 44px;
   height: 44px;
   font-size: 16px;
   border-radius: 50%;
   color: #efe4ff;
-  background: #18173375;
-  border: 1px solid #d5bcff38;
+  background: #17162e96;
+  border: 1px solid #d5bcff4f;
 }
-.cube-tools button:disabled { opacity: .34; cursor: default; }
-.cube-tools button:enabled:hover,
-.cube-tools button[aria-pressed="true"] {
+.cube-game button .icon { pointer-events: none; }
+#cube-slot .cube-tools, #cube-slot .cube-dock, #cube-slot #cube-hint {
+  transition: opacity .18s;
+}
+#cube-slot:not(.ready):not(:focus-within) :is(.cube-tools, .cube-dock, #cube-hint) {
+  opacity: 0;
+  pointer-events: none;
+}
+.cube-game button:disabled { opacity: .38; cursor: default; }
+.cube-tools button:enabled:hover, .cube-tools button[aria-pressed="true"],
+.cube-dock > button:hover, .cube-window button:hover {
   background: #b089ff35;
   border-color: #e3c6ffab;
 }
-.cube-game::before {
-  position: absolute;
-  content: "";
-  inset: 0 -8px;
-  pointer-events: none;
+.cube-dock, .cube-modes, .cube-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-@media (hover:hover) and (pointer:fine) {
-  .cube-game::before { inset: 0 -74px; pointer-events: auto; }
-  #game { position: relative; }
-  .cube-game:not(:hover):not(:focus-within) .cube-tools { opacity: 0; }
+.cube-dock { gap: 10px; }
+.cube-modes, .cube-steps {
+  padding: 3px;
+  background: #0b0b23db;
+  border: 1px solid #d5bcff45;
+  border-radius: 32px;
+  min-height: 48px;
 }
-.cube-result {
-  position: absolute;
-  top: 100%;
+.cube-modes button, .cube-steps button {
+  color: #e4dcfa;
+  min-height: 40px;
+  padding: 0 15px;
+  font-weight: 500;
+  gap: 7px;
+  border-radius: 28px;
   white-space: nowrap;
-  left: 50%;
-  transform: translate(-50%, 3px);
-  color: #efe4ff;
-  font-size: clamp(12px, 1.65svh, 16px);
+}
+.cube-modes button:hover, .cube-steps button:hover { background: #caa5ff23; }
+.cube-modes button[aria-pressed="true"] {
+  background: linear-gradient(120deg, #e0c7ff, #c297ff);
+  color: #130f29;
+}
+.cube-steps button { width: 46px; padding: 0; font-size: 17px; }
+.cube-steps [data-cancel-step] { color: #baa8d4; }
+#cube-hint {
+  font-size: 14px;
+  color: #d5cbea;
+  line-height: 1.3;
+  margin-top: -5px;
+  min-height: 1.3em;
+  text-align: center;
+  text-shadow: 0 1px 5px #05051c;
+}
+html:has(#cube-focus[open]) { overflow: hidden; }
+#cube-focus {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  color: var(--white);
+  background: radial-gradient(ellipse at center, #5025943d, transparent 63%);
+  overflow: hidden;
+}
+#cube-focus[open] { display: grid; place-items: center; }
+#cube-focus::backdrop {
+  background: #05061aeb;
+  backdrop-filter: blur(20px);
+}
+#cube-focus #crystal { z-index: 0; }
+#cube-focus .cube-game { z-index: 1; gap: clamp(14px, 3vh, 34px); font-size: 16px; }
+#cube-focus #game { width: min(64dvh, 100vw - 180px, 710px); }
+#cube-focus [data-expand] { display: none; }
+#cube-focus #cube-hint { font-size: 16px; max-width: 92vw; }
+.cube-window {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  width: 93%;
+  z-index: 2;
   pointer-events: none;
+}
+.cube-window button { pointer-events: auto; }
+.cube-window [data-home-view] {
+  width: auto;
+  padding: 0 16px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .cube-game { font-size: 13px; }
+  .cube-modes button { padding-inline: 12px; }
+  .cube-steps button { width: 43px; }
+  #cube-hint { font-size: 13px; }
+  #cube-focus .cube-game { font-size: 15px; margin-top: 28px; }
+  #cube-focus #game { width: min(86vw, 100dvh - 278px); }
+  #cube-focus .cube-pad { padding-bottom: 72px; }
+  #cube-focus .cube-tools { display: flex; top: auto; bottom: 0; transform: none; }
+  #cube-focus .cube-tools.left { right: calc(50% + 5px); }
+  #cube-focus .cube-tools.right { left: calc(50% + 5px); }
+  #cube-focus #cube-hint { font-size: 14px; }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  #contato #talk { font-size: 9.2vw; margin-bottom: .45em; }
+  #contato .phone { margin-top: .4em; }
+  #contato .networks { margin-top: .15em; }
+  #cube-slot .cube-game { gap: 9px; }
+}
+@media (max-height: 520px) {
+  #cube-focus .cube-game { font-size: 14px; margin-top: 0; gap: 9px; }
+  #cube-focus .cube-pad { padding-bottom: 0; }
+  #cube-focus #game { width: min(64dvh, 61vw); }
+  #cube-focus #cube-hint { font-size: 13px; }
+  #cube-focus .cube-tools { display: grid; top: 50%; bottom: auto; transform: translateY(-50%); }
+  #cube-focus .cube-tools.left { right: calc(100% + 12px); }
+  #cube-focus .cube-tools.right { left: calc(100% + 12px); }
 }
 .sr-only {
   position: absolute;
@@ -728,7 +836,7 @@ article {
 }
 #talk {
   display: block;
-  font-size: min(6.4vw, 10svh, 116px);
+  font-size: min(5.8vw, 8svh, 96px);
   margin-bottom: 0.37em;
   padding: 0.04em;
 }
@@ -1038,7 +1146,7 @@ footer button {
     width: min(62vw, 32svh, 376px);
   }
   #contato .stage {
-    width: min(59vw, 31svh, 336px);
+    width: min(59vw, 29svh, 336px);
   }
   h1 {
     font-size: min(10.9vw, 72px);
@@ -1132,7 +1240,8 @@ footer button {
     padding-block: 1.05em;
   }
   #contato {
-    padding-bottom: calc(var(--chrome) + 15svh);
+    padding-bottom: calc(var(--chrome) + 4svh);
+    gap: 2svh;
   }
   #talk {
     margin-bottom: 0.55em;

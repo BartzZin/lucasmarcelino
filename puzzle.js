@@ -175,12 +175,12 @@
         }
         if (color >= 0) {
           const selected = tile.activeFace === face;
-          if (selected) {
-            ctx.fillStyle = '#ffffff50';
+          if (selected || tile.highlighted) {
+            ctx.fillStyle = selected ? '#ffffff60' : '#ffffff26';
             ctx.fillRect(-1, -1, 2, 2);
           }
           ctx.lineWidth = (selected ? 2.6 : 1.1) / side;
-          ctx.strokeStyle = selected ? '#ffffff' : palette[color][2];
+          ctx.strokeStyle = selected || tile.highlighted ? '#ffffff' : palette[color][2];
           ctx.strokeRect(-1, -1, 2, 2);
         }
       }

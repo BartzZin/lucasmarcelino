@@ -84,12 +84,12 @@
   <link rel="preload" href="./fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./arte/vale.webp" as="image">
   <link rel="preload" href="./arte/cristal.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=automatico">
+  <link rel="stylesheet" href="./style.css?v=gestos">
   <script src="./som.js" defer></script>
   <script src="./particles.js?v=cristal" defer></script>
-  <script src="./cube.js?v=aurora" defer></script>
-  <script src="./puzzle.js?v=aurora" defer></script>
-  <script src="./scroll.js?v=aurora" defer></script>
+  <script src="./cube.js?v=gestos" defer></script>
+  <script src="./puzzle.js?v=gestos" defer></script>
+  <script src="./scroll.js?v=gestos" defer></script>
 </head>
 <body>
   <a class="skip" href="#principal">Pular para o currículo</a>
@@ -325,26 +325,46 @@
     </section>
 
     <section id="contato" aria-labelledby="talk">
-      <div class="cube-game" role="group" aria-label="Cubo mágico">
-        <div class="stage" id="game" tabindex="0" role="application" aria-label="Cubo mágico 3 por 3" aria-describedby="cube-help"></div>
-        <span id="cube-help" class="sr-only">Arraste uma peça para girar uma camada. No teclado, use R, L, U, D, F e B para as faces e M, E e S para o meio. Shift inverte o giro. Espaço mostra o outro lado. Backspace desfaz.</span>
-        <div class="cube-tools left">
-          <button type="button" data-shuffle aria-label="Embaralhar" title="Embaralhar">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.4-1.7 5-4m4-4c1.6-2.3 3-4 5-4h2m-3-3 3 3-3 3"/></svg>
-          </button>
-          <button type="button" data-undo aria-label="Desfazer jogada" title="Desfazer jogada" disabled>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12h-3" transform="translate(0 -1)"/></svg>
-          </button>
+      <div id="cube-slot">
+        <div class="cube-game" role="group" aria-label="Cubo mágico">
+          <div class="cube-pad">
+            <div class="stage" id="game" tabindex="0" role="application" aria-label="Cubo mágico 3 por 3" aria-describedby="cube-help cube-hint"></div>
+            <div class="cube-tools left">
+              <button type="button" data-shuffle aria-label="Embaralhar" title="Embaralhar">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.4-1.7 5-4m4-4c1.6-2.3 3-4 5-4h2m-3-3 3 3-3 3"/></svg>
+              </button>
+              <button type="button" data-undo aria-label="Desfazer jogada" title="Desfazer jogada" disabled>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12h-3" transform="translate(0 -1)"/></svg>
+              </button>
+            </div>
+            <div class="cube-tools right">
+              <button type="button" data-flip aria-label="Ver o outro lado" title="Ver o outro lado" aria-pressed="false">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 10V6l7-3.5L19 6v4M5 6l7 3.5L19 6M12 9.5v4M2 12c-3 6 23 6 20 0M8 20l4-3.5L8 13"/></svg>
+              </button>
+              <button type="button" data-reset aria-label="Reiniciar cubo" title="Reiniciar cubo">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 4 16"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="cube-dock">
+            <div class="cube-modes" role="group" aria-label="Controle do cubo">
+              <button type="button" data-layers aria-pressed="true" title="Arraste uma peça ou clique e escolha uma direção"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Mover peças</button>
+              <button type="button" data-camera aria-pressed="false" title="Arraste para girar. Atalho com o botão direito ou Shift."><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M21 20v-6h-6M3 10a9 9 0 0 1 16.5-3M21 14A9 9 0 0 1 4.5 17"/></svg> Girar cubo</button>
+            </div>
+            <div class="cube-steps" role="group" aria-label="Mover a peça selecionada" hidden>
+              <button type="button" data-step aria-label="Mover para a esquerda"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+              <button type="button" data-step aria-label="Mover para cima"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+              <button type="button" data-step aria-label="Mover para baixo"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+              <button type="button" data-step aria-label="Mover para a direita"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+              <button type="button" data-cancel-step aria-label="Cancelar seleção"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <button type="button" data-expand aria-label="Ampliar cubo" title="Ampliar cubo" aria-haspopup="dialog" aria-controls="cube-focus">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg>
+            </button>
+          </div>
+          <p class="cube-result" id="cube-hint" role="status">Arraste uma peça ou toque nela e use as setas.</p>
+          <span id="cube-help" class="sr-only">Use as setas para girar a vista e Início para centralizar. Espaço mostra o outro lado. R, L, U, D, F e B movem faces. M, E e S movem o meio. Shift inverte o movimento. Backspace desfaz.</span>
         </div>
-        <div class="cube-tools right">
-          <button type="button" data-flip aria-label="Ver o outro lado" title="Ver o outro lado" aria-pressed="false">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 10V6l7-3.5L19 6v4M5 6l7 3.5L19 6M12 9.5v4M2 12c-3 6 23 6 20 0M8 20l4-3.5L8 13"/></svg>
-          </button>
-          <button type="button" data-reset aria-label="Reiniciar cubo" title="Reiniciar cubo">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 4 16"/></svg>
-          </button>
-        </div>
-        <span class="cube-result" role="status"></span>
       </div>
       <div class="copy">
         <h2 id="talk" class="shine">Vamos conversar?</h2>
@@ -360,6 +380,12 @@
       </div>
     </section>
   </main>
+  <dialog id="cube-focus" aria-label="Cubo mágico ampliado">
+    <div class="cube-window">
+      <button type="button" data-home-view title="Vista inicial" aria-label="Voltar à vista inicial"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H4a1 1 0 0 0-1 1v5M15 3h5a1 1 0 0 1 1 1v5M3 15v5a1 1 0 0 0 1 1h5m12-6v5a1 1 0 0 1-1 1h-5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Vista inicial</button>
+      <button type="button" data-close-cube title="Fechar (Esc)" aria-label="Fechar cubo ampliado"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </dialog>
   <footer>
     <button id="sound" aria-label="Som desligado" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Som desligado</span></button>
     <a id="explore" href="#trajetoria"><svg aria-hidden="true" class="icon"><use href="#i-mouse"/></svg> Role para explorar</a>

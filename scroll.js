@@ -2,6 +2,8 @@
   'use strict';
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
+  const gameWindow = $('#cube-focus');
+  const gameSlot = $('#cube-slot');
   const sections = $$('main section'),
     anchors = $$('nav a');
   const header = $('header'),
@@ -54,9 +56,12 @@
     observer.observe(s.section);
     observer.observe(s.copy);
   });
-  addEventListener('resize', () => {
+  function refreshLayout() {
     layoutDirty = true;
-  });
+    schedule();
+  }
+  addEventListener('resize', refreshLayout);
+  document.addEventListener('cube-layout', refreshLayout);
   document.fonts.ready.then(() => {
     layoutDirty = true;
     schedule();
@@ -85,10 +90,12 @@
   let reveal;
   function assemble(dest, dt) {
     if (!dest.row) {
-      reveal = 0;
+      reveal = gameWindow.open ? 1 : 0;
       return dest;
     }
-    const { row, target } = dest;
+    const { row } = dest;
+    // Deixe o jogo pronto mesmo que a última rolagem pare um pouco antes do rodapé.
+    const target = clamp(dest.target / 0.88);
     reveal = Math.min(target, (reveal ?? target) + dt / 0.96);
     const center = smooth(reveal / 0.46);
     const fit = smooth((reveal - 0.14) / 0.86);
@@ -104,6 +111,10 @@
   }
 
   function position(y, guide) {
+    if (gameWindow.open) {
+      const game = scenes[5];
+      return { x: game.cx, y: game.cy - y, size: game.size, from: 5, to: 5, mix: 0, fly: 0, span: 0 };
+    }
     const center = y + height * 0.5;
     let index = scenes.findIndex((s) => s.end > center);
     if (index < 0 || y + height >= document.documentElement.scrollHeight - 1) index = scenes.length - 1;
@@ -414,7 +425,10 @@
         goTo(i, Math.min(1500, 900 + Math.abs(i - active) * 160));
       })
   );
-  window.addEventListener('popstate', stop);
+  window.addEventListener('popstate', () => {
+    stop();
+    if (gameWindow.open) gameWindow.close();
+  });
   $('#sound').onclick = async (e) => {
     const button = e.currentTarget;
     const on = await window.soundtrack.toggle();
@@ -479,6 +493,7 @@
       previousY = y;
     }
     const state = { ...assemble(geometry, dt), dt, elapsed, still, mouse: window.stars?.mouse || { x: 0, y: 0 } };
+    gameSlot.classList.toggle('ready', state.from === 5 && state.size > 0 && !state.fly);
     window.stars?.draw(state);
     window.crystal?.draw(state);
     if (!still || playing || glide) schedule();
