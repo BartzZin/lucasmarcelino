@@ -80,6 +80,29 @@
     window.soundtrack?.cue(index);
   }
 
+  // A cor percorre a fileira antes de as peças se encaixarem. Limitar o avanço
+  // por segundo mantém essa passagem visível até em um salto grande de rolagem.
+  let reveal;
+  function assemble(dest, dt) {
+    if (!dest.row) {
+      reveal = 0;
+      return dest;
+    }
+    const { row, target } = dest;
+    reveal = Math.min(target, (reveal ?? target) + dt / 0.96);
+    const center = smooth(reveal / 0.46);
+    const fit = smooth((reveal - 0.14) / 0.86);
+    return {
+      ...dest,
+      x: lerp(row.x, dest.x, center),
+      y: lerp(row.y, dest.y, fit),
+      size: lerp(row.size, dest.size, fit),
+      span: row.span * (1 - fit),
+      fly: 1 - fit,
+      reveal,
+    };
+  }
+
   function position(y, guide) {
     const center = y + height * 0.5;
     let index = scenes.findIndex((s) => s.end > center);
@@ -130,7 +153,7 @@
       if (!seen) return { ...g, size: 0 };
       const id = scenes.indexOf(seen);
       const fit = stacked ? [0.937, 0.81, 0.81, 1.06, 0.98, 0.97][id] : 1;
-      return {
+      const dest = {
         ...g,
         from: id,
         to: id,
@@ -144,10 +167,37 @@
           right: width,
         },
       };
+      if (still || id !== 5) return dest;
+
+      // No celular a fileira entra por baixo, dentro do espaço do próprio cubo.
+      const enter = seen.cy - height * 0.96;
+      const target = clamp((y - enter) / Math.max(1, seen.start - height * 0.06 - enter));
+      return {
+        ...dest, target,
+        row: { x: dest.x, y: dest.y, size: dest.size * 0.53, span: dest.size * 1.18 },
+      };
     }
 
     // A travessia usa o intervalo real entre as duas áreas de leitura.
     const focus = guide + height * 0.5;
+    const archive = scenes[4];
+    const middle = (archive.bottom + final.top) / 2;
+    if (focus >= middle) {
+      // O cubo fica acima do centro da tela. Use a chegada da seção inteira
+      // como referência para que a mudança de cor não acabe antes da hora.
+      const target = clamp((focus - middle) / Math.max(1, final.start + height * 0.44 - middle));
+      return {
+        ...g,
+        from: 5, to: 5, x: final.cx, y: final.cy - y, size: final.size, target,
+        clip: { left: 0, right: width, top: archive.bottom - y + 4, bottom: final.top - y - 4 },
+        row: {
+          x: (archive.cx + final.cx) / 2,
+          y: Math.max(middle - y, Math.min(final.cy - y, height * 0.2)),
+          size: Math.min(145, (final.top - archive.bottom) * 0.53, width * 0.11),
+          span: Math.min(width * 0.26, 450),
+        },
+      };
+    }
     const start = Math.max(
       0,
       scenes.findLastIndex((a) => a.cy <= focus)
@@ -428,7 +478,7 @@
       geometry.guide = guideY;
       previousY = y;
     }
-    const state = { ...geometry, dt, elapsed, still, mouse: window.stars?.mouse || { x: 0, y: 0 } };
+    const state = { ...assemble(geometry, dt), dt, elapsed, still, mouse: window.stars?.mouse || { x: 0, y: 0 } };
     window.stars?.draw(state);
     window.crystal?.draw(state);
     if (!still || playing || glide) schedule();

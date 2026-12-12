@@ -124,7 +124,7 @@
 
   const game = window.createLayerCube(document.getElementById('game'), basis, project);
 
-  function drawBlock({ p, axes, size, id, brightness, tile, tint }) {
+  function drawBlock({ p, axes, size, id, brightness, tile, tint = 0 }) {
     if (size < 0.65) return;
     const [x, y] = p;
     const side = size / 2;
@@ -142,21 +142,37 @@
       const plane = n === 1 ? 0 : n === 0 ? 2 : 1;
       const face = 2 * n + Number(direction > 0);
       const color = tile?.faces[face];
-      const map = tile ? materials[color]?.[plane] : textures[plane];
-      if (map) {
-        if ((id * 7 + n * 3) % 5 === 1) ctx.scale(-1, 1);
-        if ((id + n) % 4 === 0) ctx.scale(1, -1);
-        if (tile && tint < 1) {
-          ctx.drawImage(textures[plane], -1, -1, 2, 2);
-          ctx.globalAlpha = tint;
+      const glass = textures[plane];
+      if ((id * 7 + n * 3) % 5 === 1) ctx.scale(-1, 1);
+      if ((id + n) % 4 === 0) ctx.scale(1, -1);
+
+      // O mesmo peso mistura textura, luz, contorno e cortes internos.
+      // Assim as faces escuras não aparecem de uma vez durante a montagem.
+      const weight = color === -1 ? tint * tint : tint;
+      if (weight < 1) {
+        if (glass) ctx.drawImage(glass, -1, -1, 2, 2);
+        else {
+          ctx.fillStyle = ['#5a459d', '#9571d2', '#453381'][n];
+          ctx.fillRect(-1, -1, 2, 2);
         }
-        ctx.drawImage(map, -1, -1, 2, 2);
-        ctx.globalAlpha = 1;
-      } else {
-        ctx.fillStyle = tile ? palette[color]?.[1] || '#201935' : ['#5a459d', '#9571d2', '#453381'][n];
+        const facing = normal[2] * direction;
+        const flash = Math.pow(abs(sin(facing * 4.7 + normal[0] * 0.4 + id * 0.41)), 12);
+        ctx.fillStyle = 'rgba(13,6,42,' + clamp(0.35 - brightness * 0.36 - flash * 0.23) + ')';
         ctx.fillRect(-1, -1, 2, 2);
+        ctx.strokeStyle = 'rgba(253,218,255,' + clamp(0.42 + brightness * 0.5 + flash * 0.33) + ')';
+        ctx.lineWidth = 1.35 / side;
+        ctx.lineJoin = 'round';
+        ctx.globalAlpha = 1 - weight;
+        ctx.strokeRect(-1, -1, 2, 2);
       }
-      if (tile) {
+      if (weight > 0) {
+        ctx.globalAlpha = weight;
+        const map = materials[color]?.[plane];
+        if (map) ctx.drawImage(map, -1, -1, 2, 2);
+        else {
+          ctx.fillStyle = palette[color]?.[1] || '#201935';
+          ctx.fillRect(-1, -1, 2, 2);
+        }
         if (color >= 0) {
           const selected = tile.activeFace === face;
           if (selected) {
@@ -167,20 +183,10 @@
           ctx.strokeStyle = selected ? '#ffffff' : palette[color][2];
           ctx.strokeRect(-1, -1, 2, 2);
         }
-        ctx.restore();
-        continue;
       }
-      const facing = normal[2] * direction;
-      const flash = Math.pow(abs(sin(facing * 4.7 + normal[0] * 0.4 + id * 0.41)), 12);
-      ctx.fillStyle = 'rgba(13,6,42,' + clamp(0.35 - brightness * 0.36 - flash * 0.23) + ')';
-      ctx.fillRect(-1, -1, 2, 2);
-      ctx.strokeStyle = 'rgba(253,218,255,' + clamp(0.42 + brightness * 0.5 + flash * 0.33) + ')';
-      ctx.lineWidth = 1.35 / side;
-      ctx.lineJoin = 'round';
-      ctx.strokeRect(-1, -1, 2, 2);
       ctx.restore();
     }
-    if (!tile && brightness > 0.24) light(x, y + side * 0.32, size * 1.22, brightness * 0.36);
+    if (tint < 1 && brightness > 0.24) light(x, y + side * 0.32, size * 1.22, brightness * 0.36 * (1 - tint));
   }
 
   // Cada capítulo descreve uma formação tridimensional das mesmas 27 peças.
@@ -355,7 +361,7 @@
   let buffer = 0,
     ratio = 1,
     width = 0;
-  function draw({ x, y, size, from, to, mix, fly, span, clip, elapsed, dt, still, mouse }) {
+  function draw({ x, y, size, from, to, mix, fly, span, clip, elapsed, dt, still, mouse, reveal = 1 }) {
     const scene = mix < 0.5 ? from : to;
     if (scene !== lastScene) {
       if (lastScene >= 0) {
@@ -417,13 +423,18 @@
       }
       return part;
     });
+    // Abra espaço entre as peças enquanto ganham cor, antes do último encaixe.
+    const spread = playingCube ? (1 - fly) * (1 + 0.9 * sin(pi * fly) + 0.62 * fly) : 1 - fly;
     const blocks = nodes.map(({ id }) => {
       const { p, axes, scale } = model[id];
       const phase = (id - 13) / 26;
       const streamX = phase * span,
         streamY = sin(phase * 7 + t * 3) * size * 0.35;
       const size0 = lerp(scale, 0.56 + 0.23 * cos(phase * 9), fly) * unit;
-      const pos = [lerp(p[0] * unit, streamX, fly), lerp(p[1] * unit, streamY, fly), p[2] * unit];
+      const depth = playingCube || to === 5 ? lerp(p[2], phase, fly) : p[2];
+      const pos = [p[0] * unit * spread + streamX * fly, p[1] * unit * spread + streamY * fly, depth * unit];
+      // A primeira peça ganha cor ainda na fileira e a última termina ao encaixar.
+      const tint = playingCube ? smooth((reveal - 0.16 * (phase + 0.5)) / 0.84) : 0;
       const brightness = clamp(1 - Math.hypot(p[0], p[1]) * 0.43) * (1 - fly);
       return {
         p: pos,
@@ -431,8 +442,8 @@
         size: size0,
         id,
         brightness,
-        tile: playingCube && fly < 0.34 ? model[id] : null,
-        tint: playingCube ? smooth(1 - fly / 0.34) : 0,
+        tile: playingCube ? model[id] : null,
+        tint,
       };
     });
     if (scene === 0 && fly < 1) {

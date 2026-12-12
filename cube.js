@@ -271,7 +271,12 @@
       if (flip && ease(flip.time, 420) >= 1) flip = null;
       const progress = flip ? ease(flip.time, 420) : 1;
       const facing = back ? progress : 1 - progress;
-      const view = basis(0.6 + facing * Math.PI, 0.44 * (1 - 2 * facing));
+      const yaw = 0.6 + facing * Math.PI;
+      const pitch = 0.44 * (1 - 2 * facing);
+      const view = basis(yaw, pitch);
+      // Oriente as faces externas antes do encaixe, mantendo o ângulo da fileira na entrada.
+      const spin = flight * flight;
+      const entryYaw = 0.77 + (back ? Math.PI : -Math.PI);
       frame = flight ? null : { x, y, cell: spacing * unit, view, still };
       if (turn && !pointer) {
         const k = ease(turn.time, 190);
@@ -282,7 +287,7 @@
       return cube.map(({ pos, faces }, i) => {
         const moving = turn && pos[turn.axis] === turn.layer;
         const axes = flight
-          ? basis(0.6 + facing * Math.PI + flight * (i * 0.18 - 2.9), 0.44 * (1 - 2 * facing) + flight * i * 0.12)
+          ? basis(yaw + spin * (entryYaw + i * 0.18 - yaw), pitch + spin * (0.46 + i * 0.12 - pitch))
           : moving ? rotated : view;
         const p = project(flight ? view : axes, ...pos).map((v) => v * spacing);
         const selected = hover && pos.every((c, i) => c === hover.pos[i]);
