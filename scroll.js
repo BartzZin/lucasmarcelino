@@ -8,7 +8,8 @@
     menu = $('#menu');
   const sky = $('.sky'),
     player = $('#player');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = new URLSearchParams(location.search).get('movimento') === 'reduzido';
+  document.body.classList.toggle('still', still);
   const mobile = matchMedia('(max-width:800px), (max-aspect-ratio:4/5)');
   const clamp = (n) => Math.max(0, Math.min(1, n));
   const smooth = (n) => ((n = clamp(n)), n * n * (3 - 2 * n));
@@ -24,12 +25,7 @@
     lastTime = 0,
     elapsed = 0,
     previousY = -1;
-  let width,
-    height,
-    frame,
-    geometry,
-    guideY,
-    still = reduce.matches && new URLSearchParams(location.search).get('movimento') !== 'completo';
+  let width, height, frame, geometry, guideY;
 
   function measure() {
     width = document.documentElement.clientWidth;
@@ -67,8 +63,7 @@
   });
 
   function syncFooter() {
-    $('#motion').hidden = !still || active !== 0 || playing;
-    $('#explore').hidden = still || active !== 0 || playing;
+    $('#explore').hidden = active !== 0 || playing;
     $('#again').hidden = active !== 5 || playing;
   }
   function current(index) {
@@ -441,16 +436,6 @@
   function schedule() {
     if (!frame && !document.hidden) frame = requestAnimationFrame(paint);
   }
-  function motion(value) {
-    still = value;
-    document.body.classList.toggle('still', value);
-    syncFooter();
-    layoutDirty = true;
-    schedule();
-  }
-  $('#motion').onclick = () => motion(false);
-  motion(still);
-  reduce.addEventListener('change', () => motion(reduce.matches));
   document.addEventListener('visibilitychange', () => {
     lastTime = performance.now();
     schedule();

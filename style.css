@@ -280,24 +280,22 @@ main {
 #inicio .stage {
   transform: translateX(-7.5%);
 }
-@media (prefers-reduced-motion: no-preference) {
-  #inicio .copy > * {
-    animation: welcome 0.74s cubic-bezier(0.2, 0.74, 0.2, 1) backwards;
-  }
-  #inicio h1 {
-    animation-delay: 0.07s;
-  }
-  #inicio .role {
-    animation-delay: 0.14s;
-  }
-  #inicio .actions {
-    animation-delay: 0.21s;
-  }
-  @keyframes welcome {
-    from {
-      opacity: 0.1;
-      transform: translateY(18px);
-    }
+#inicio .copy > * {
+  animation: welcome 0.74s cubic-bezier(0.2, 0.74, 0.2, 1) backwards;
+}
+#inicio h1 {
+  animation-delay: 0.07s;
+}
+#inicio .role {
+  animation-delay: 0.14s;
+}
+#inicio .actions {
+  animation-delay: 0.21s;
+}
+@keyframes welcome {
+  from {
+    opacity: 0.1;
+    transform: translateY(18px);
   }
 }
 .location {
@@ -1303,16 +1301,8 @@ body.still *::after {
   animation: none !important;
   transition: none !important;
 }
-#motion {
-  justify-self: center;
-}
 .stage:focus-visible {
   outline-offset: -6px;
-}
-@media (max-width: 370px) {
-  #motion {
-    font-size: 12px;
-  }
 }
 @media (min-width: 801px) and (max-height: 650px) {
   #contato {
